@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projektmenedzsment</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo-circle">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h1>Projektmenedzsment program</h1>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" data-tab="login">Bejelentkezés</button>
+                    <button class="tab" data-tab="register">Regisztráció</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form active">
+                    <div class="form-group">
+                        <label for="login-username">Email</label>
+                        <input type="email" id="login-username" placeholder="Email cím" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Jelszó</label>
+                        <input type="password" id="login-password" placeholder="Jelszó" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Bejelentkezés</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-username">Email</label>
+                        <input type="email" id="register-username" placeholder="Choose email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Jelszó</label>
+                        <input type="password" id="register-password" placeholder="Choose password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-role">Profil típusa</label>
+                        <select id="register-role">
+                            <option value="user">Felhasználó (csak nézet)</option>
+                            <option value="admin">Admin (szerkesztésre jogosult)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Regisztráció</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="user-dashboard" class="page dashboard">
+        <header class="header header-dark">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-circle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>Felhasználó felület</h1>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-outline-dark" id="user-back-btn" onclick="backToProjects()" style="display: none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                        Vissza a projektekhet
+                    </button>
+                    <button class="btn btn-outline-dark" onclick="logout()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Kijelentkezés
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content main-content-dark">
+            <!-- Projects View -->
+            <div id="user-projects-view">
+                <h2 class="section-title">Projektek</h2>
+                <div id="user-projects-grid" class="projects-grid"></div>
+            </div>
+
+            <!-- Tasks View -->
+            <div id="user-tasks-view" style="display: none;">
+                <h2 class="section-title" id="user-project-title">Feladatok</h2>
+                <div class="stats-grid">
+                    <div class="stat-card stat-card-dark">
+                        <p class="stat-label">Terv</p>
+                        <h2 class="stat-value stat-value-blue" id="user-plan-count">0</h2>
+                    </div>
+                    <div class="stat-card stat-card-dark">
+                        <p class="stat-label">Folyamatban</p>
+                        <h2 class="stat-value stat-value-orange" id="user-progress-count">0</h2>
+                    </div>
+                    <div class="stat-card stat-card-dark">
+                        <p class="stat-label">Kész</p>
+                        <h2 class="stat-value stat-value-green" id="user-finished-count">0</h2>
+                    </div>
+                </div>
+                <div id="user-tasks-list" class="tasks-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="page dashboard">
+        <header class="header header-dark">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo-circle">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>Admin felület</h1>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-outline-dark" id="admin-back-btn" onclick="backToProjects()" style="display: none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                        Vissza a projektekhet
+                    </button>
+                    <button class="btn btn-primary" id="new-task-btn" onclick="openCreateDialog()" style="display: none;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Új feladat létrehozása
+                    </button>
+                    <button class="btn btn-primary" id="new-project-btn" onclick="openCreateProject()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/>
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Új projekt létrehozása
+                    </button>
+                    <button class="btn btn-outline-dark" onclick="logout()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/>
+                            <line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Kijelentkezés
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content main-content-dark">
+            <!-- Projects View -->
+            <div id="admin-projects-view">
+                <h2 class="section-title">Projektek</h2>
+                <div id="admin-projects-grid" class="projects-grid"></div>
+            </div>
+
+            <!-- Tasks View -->
+            <div id="admin-tasks-view" style="display: none;">
+                <h2 class="section-title" id="admin-project-title">Feladatok</h2>
+                <div class="stats-grid">
+                    <div class="stat-card stat-card-dark">
+                        <p class="stat-label">Terv</p>
+                        <h2 class="stat-value stat-value-blue" id="admin-plan-count">0</h2>
+                    </div>
+                    <div class="stat-card stat-card-dark">
+                        <p class="stat-label">Folyamatban</p>
+                        <h2 class="stat-value stat-value-orange" id="admin-progress-count">0</h2>
+                    </div>
+                    <div class="stat-card stat-card-dark">
+                        <p class="stat-label">Kész</p>
+                        <h2 class="stat-value stat-value-green" id="admin-finished-count">0</h2>
+                    </div>
+                </div>
+                <div id="admin-tasks-list" class="tasks-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Task Detail Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-overlay" onclick="closeTaskModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-task-title">Feladat neve</h2>
+                <span id="modal-task-badge" class="badge">Terv</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h3>Határidő</h3>
+                    <input type="date" id="modal-task-deadline" class="input">
+                </div>
+                <div class="modal-section" id="modal-status-section">
+                    <h3>Státusz</h3>
+                    <div class="status-buttons">
+                        <button class="btn btn-status btn-status-blue" data-status="plan">Terv</button>
+                        <button class="btn btn-status btn-status-orange" data-status="in-progress">Folyamatban</button>
+                        <button class="btn btn-status btn-status-green" data-status="finished">Kész</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" id="modal-confirm-btn" onclick="confirmTaskChanges()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    Módosítások mentése
+                </button>
+                <button class="btn btn-danger" id="modal-delete-btn" onclick="deleteTaskFromModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                    </svg>
+                    Feladat törlése
+                </button>
+            </div>
+        </div>
+    </div>
+
+<div id="create-project-modal" class="modal">
+        <div class="modal-overlay" onclick="closeCreateProjectDialog()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Új projekt létrehozása</h2>
+            </div>
+            <form id="create-project-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="create-project-name">Projekt neve</label>
+                        <input type="text" id="create-project-name" class="input" placeholder="Projekt neve" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="create-project-description">Projekt leírása</label>
+                        <input type="text" id="create-project-description" class="input" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeCreateProjectDialog()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Projekt létrehozása</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Task Modal -->
+    <div id="create-modal" class="modal">
+        <div class="modal-overlay" onclick="closeCreateDialog()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Új feladat létrehozása</h2>
+            </div>
+            <form id="create-task-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="create-task-title">Név</label>
+                        <input type="text" id="create-task-title" class="input" placeholder="Feladat neve" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="create-task-deadline">Határidő</label>
+                        <input type="date" id="create-task-deadline" class="input" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" onclick="closeCreateDialog()">Elvetés</button>
+                    <button type="submit" class="btn btn-primary">Feladat létrehozása</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
